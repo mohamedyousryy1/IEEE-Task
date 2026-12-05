@@ -1,30 +1,32 @@
-# House Prices — Cleaning & EDA
+# House Prices - Cleaning and EDA
 
-Cleaning and exploratory data analysis of Indian house prices: **68,192 listings, 21 columns** (`house_prices1.csv.gz`).
+This is my cleaning and EDA for the Indian house prices data. The raw file has 68,192 listings and 21 columns, and most of it is messy text, so a lot of the work here is just getting it into a usable shape.
 
 ## Files
 
-- `House_Prices_Cleaned_EDA.ipynb` — the completed notebook: all 19 template steps executed, with code, outputs, and charts.
-- `house_prices_cleaned.csv` — the cleaned dataset: **67,043 rows × 20 columns, 0 missing values, 0 duplicated rows**.
+- `House_Prices_Cleaned_EDA.ipynb` - the notebook with everything in it, all 19 steps, code + outputs + charts.
+- `house_prices_cleaned.csv` - the data after cleaning: 67,043 rows, 20 columns, no missing values and no duplicates.
 
-## What was cleaned
+## What I cleaned
 
-- Dropped useless columns: `Index`, `Dimensions` and `Plot Area` (100% empty), `Status` (single value), `Description` (repeats the title).
-- `Amount (in rupees)`: parsed `Lac` (×100,000) and `Cr` (×10,000,000); `Call for Price` → NaN, then filled with the city median.
-- `Price (in rupees)` (price per sqft): removed impossible values (0 or > 100,000); missing values filled with the median of the same city.
-- `Carpet Area` / `Super Area`: one shared function converting sqft, sqyrd, sqm, marla, kanal, acre (and more) to sqft.
-- `Floor` → `floor_number` + `total_floors` (`Ground` = 0); `Bathroom` / `Balcony`: `"> 10"` → 11; `Car Parking` → `parking_count` + `parking_type`.
-- Categorical columns (`location`, `transaction`, `furnishing`, `facing`, `overlooking`, `society`, `ownership`): missing values filled with the mode or `"Unknown"`.
+- Dropped the columns that were no use: `Index`, `Dimensions` and `Plot Area` (both 100% empty), `Status` (only one value) and `Description` (just repeats the title).
+- `Amount`: it was text like `42 Lac` or `1.60 Cr`, so I converted Lac x100,000 and Cr x10,000,000. `Call for Price` became NaN and I filled it with the median amount of the same city.
+- `Price` (per sqft): threw out the impossible ones (0 or over 100,000) and filled the missing ones with the city median.
+- `Carpet Area` and `Super Area`: text with mixed units (sqft, sqyrd, sqm, marla, kanal, acre...), I converted everything to sqft. Where one was missing I used the other one, then the median for the rest.
+- `Floor`: split `10 out of 11` into floor number and total floors (Ground = 0).
+- `Bathroom` / `Balcony`: they were text because of `> 10`, so I replaced that with 11 and converted to numbers.
+- `Car Parking`: split into a count and a type (Covered / Open).
+- The rest of the text columns: filled the small gaps with the most common value, and the big gaps with `Unknown`.
 
-## Key findings
+## What I found
 
-1. Prices are strongly right-skewed: median 5,022 rupees/sqft and 6.5M rupees total — the median describes a typical listing far better than the mean.
-2. Mumbai is by far the most expensive city (median 20,923/sqft, ~4× the overall median), followed by New Delhi and Thane.
-3. Bigger flats cost more: median amount rises from 2.7M rupees (1 bathroom) to 9.1M (3 bathrooms) to 20M (4 bathrooms).
-4. Area looks unrelated to price only because of 12 absurd areas (up to 65M sqft); excluding areas above 10,000 sqft, the correlation is a strong 0.63.
-5. Strongest price drivers: total amount, bathrooms, and BHK count.
+- Prices are skewed to the right, so the median is the honest number here: 5,022 rupees/sqft and 6.5M rupees in total.
+- Mumbai is way more expensive than everywhere else (median 20,923 per sqft, about 4x the overall median). Then New Delhi and Thane.
+- Bigger flats cost more: the median amount goes from 2.7M (1 bathroom) to 9.1M (3 bathrooms) to 20M (4 bathrooms).
+- Area looked like it had nothing to do with price, but that was just 12 crazy areas up to 65M sqft messing up the correlation. Without them it is 0.63.
+- The things that move with price most are total amount, bathrooms and BHK.
 
-## Run it
+## How to run it
 
 ```bash
 pip install pandas numpy matplotlib seaborn
